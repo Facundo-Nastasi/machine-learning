@@ -24,7 +24,24 @@ prepares the predictor variables. Categorical variables are one-hot encoded
 with `DictVectorizer`, and numeric variables are standardized with
 `StandardScaler`. Both transformers are fitted on the training data only.
 
-Future model modules can import `prepare_data()` to get the arrays and fitted
+The model modules import `prepare_data()` to get the arrays and fitted
 transformers. For new data, `transform_features()` applies the same
 transformations, and `PreparedData.label_encoder` converts predicted numeric
 classes back to species names.
+
+## Baseline models
+
+Each model can be trained and evaluated independently from the repository root:
+
+```bash
+python -m src.decision_tree
+python -m src.knn
+python -m src.svm
+python -m src.logistic_regression
+```
+
+Each run reports holdout accuracy and per-species precision, recall, and F1
+scores. These are baseline configurations with no hyperparameter tuning.
+`train_model()` in each module returns the fitted classifier and its
+`PreparedData`, including the fitted feature and target transformers for later
+serialization and deployment.
