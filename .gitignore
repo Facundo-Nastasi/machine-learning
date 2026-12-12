@@ -1,0 +1,8 @@
+documents/
+artifacts/
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
